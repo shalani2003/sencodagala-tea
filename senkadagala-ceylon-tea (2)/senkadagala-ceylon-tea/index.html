@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Senkadagala Ceylon Tea — Our Land. Our Own Tea.</title>
+<meta name="description" content="Senkadagala Ceylon Tea — pure Ceylon black tea, packed with care from the highlands of Sri Lanka to your cup." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   DESIGN TOKENS — warm, bright, natural — v2
+   derived from real brand assets: leaf green pack,
+   gold/oxblood logo medallion, warm tea tones
+   ============================================ */
+:root{
+  --cream-50:  #FFFDF8;
+  --cream-100: #FFF8EA;
+  --cream-200: #FCEFD0;
+  --cream-300: #F6E2AE;
+  --gold-300:  #F0D078;
+  --gold-400:  #E3B94F;
+  --gold-500:  #C9972B;
+  --gold-600:  #A87A1E;
+  --leaf-200:  #D9EFCB;
+  --leaf-300:  #A9DDA1;
+  --leaf-400:  #6FC177;
+  --leaf-500:  #45A85B;
+  --leaf-600:  #2E8646;
+  --leaf-700:  #1F6234;
+  --leaf-800:  #164A27;
+  --maroon-600: #9A0E14;
+  --maroon-700: #7C0308;
+  --sun-300: #FBCB7A;
+  --sun-400: #F2A93B;
+  --sun-500: #E38A1E;
+  --ink-900: #2B2013;
+  --ink-700: #4A3B29;
+  --ink-500: #786349;
+
+  --bg-page: var(--cream-50);
+  --text-main: var(--ink-900);
+
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 30px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+
+  --container: 1240px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--bg-page);
+  color:var(--text-main);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+h1,h2,h3,h4{ margin:0; font-family:var(--font-display); font-weight:600; }
+p{ margin:0; }
+.container{ width:100%; max-width:var(--container); margin:0 auto; padding-left:24px; padding-right:24px; }
+@media(min-width:768px){ .container{ padding-left:48px; padding-right:48px; } }
+@media(min-width:1280px){ .container{ padding-left:64px; padding-right:64px; } }
+section{ position:relative; }
+
+.eyebrow{
+  font-family:var(--font-body); font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+  font-weight:700; color:var(--gold-600); display:inline-flex; align-items:center; gap:10px;
+}
+.eyebrow::before{ content:''; width:26px; height:2px; background:var(--gold-500); display:inline-block; border-radius:2px; }
+.eyebrow.on-dark{ color:var(--gold-300); }
+.eyebrow.on-dark::before{ background:var(--gold-300); }
+
+.btn{
+  position:relative; display:inline-flex; align-items:center; gap:10px;
+  padding:16px 30px; border-radius:var(--radius-pill); font-size:14px; font-weight:700; letter-spacing:0.02em;
+  border:1px solid transparent;
+  transition:transform .45s var(--ease-out), background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  will-change:transform;
+}
+.btn:focus-visible{ outline:2px solid var(--gold-600); outline-offset:3px; }
+.btn-primary{
+  background:linear-gradient(135deg, var(--leaf-500), var(--leaf-700));
+  color:var(--cream-50);
+  box-shadow:0 14px 28px -12px rgba(31,98,52,0.55);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 32px -10px rgba(31,98,52,0.65); }
+.btn-primary svg{ transition:transform .4s var(--ease-out); }
+.btn-primary:hover svg{ transform:translateX(4px); }
+
+.btn-ghost{ background:rgba(255,255,255,0.5); border-color:rgba(43,32,19,0.18); color:var(--ink-900); }
+.btn-ghost:hover{ border-color:var(--leaf-600); color:var(--leaf-700); transform:translateY(-3px); background:#fff; }
+
+/* reveal utilities */
+.reveal{ opacity:0; transform:translateY(34px); transition:opacity .95s var(--ease-out), transform .95s var(--ease-out); }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+.reveal-scale{ opacity:0; transform:scale(.94); transition:opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+.reveal-scale.is-visible{ opacity:1; transform:scale(1); }
+.stagger > *{ transition-delay:calc(var(--i,0) * 90ms); }
+
+/* =============== CUSTOM CURSOR =============== */
+.cursor-dot, .cursor-ring{ position:fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; transform:translate(-50%,-50%); }
+.cursor-dot{ width:6px; height:6px; background:var(--maroon-700); transition:opacity .3s ease; }
+.cursor-ring{ width:34px; height:34px; border:1px solid var(--leaf-700); opacity:.55; transition:width .35s var(--ease-out), height .35s var(--ease-out), opacity .3s ease; }
+.cursor-ring.hover{ width:64px; height:64px; border-color:var(--gold-600); opacity:.8; }
+.cursor-label{ position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--ink-900); opacity:0; transition:opacity .25s ease; white-space:nowrap; }
+.cursor-label.show{ opacity:1; }
+@media (pointer:coarse), (max-width:900px){ .cursor-dot,.cursor-ring,.cursor-label{ display:none; } }
+
+/* =============== LOADER =============== */
+#loader{ position:fixed; inset:0; z-index:10000; background:linear-gradient(160deg, var(--cream-100), var(--leaf-200));
+  display:flex; align-items:center; justify-content:center; transition:opacity .7s var(--ease-in-out), visibility .7s var(--ease-in-out); }
+#loader.hide{ opacity:0; visibility:hidden; }
+#loader .mark{ width:84px; height:84px; opacity:0; animation:loaderIn 1.1s var(--ease-out) forwards; }
+@keyframes loaderIn{ 0%{ opacity:0; transform:scale(.7) rotate(-8deg);} 60%{ opacity:1;} 100%{ opacity:1; transform:scale(1) rotate(0deg);} }
+#loader .ring{ position:absolute; width:130px; height:130px; border-radius:50%; border:1px solid rgba(201,151,43,0.4); animation:ringPulse 1.8s ease-in-out infinite; }
+@keyframes ringPulse{ 0%,100%{ transform:scale(.9); opacity:.5;} 50%{ transform:scale(1.06); opacity:1;} }
+
+/* =============== NAVBAR =============== */
+.navbar{ position:fixed; top:0; left:0; right:0; z-index:900; padding:26px 0;
+  transition:padding .5s var(--ease-out), background .5s var(--ease-out), backdrop-filter .5s var(--ease-out), border-color .5s var(--ease-out), box-shadow .5s ease; }
+.navbar.scrolled{ padding:14px 0; background:rgba(255,251,242,0.86); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid rgba(43,32,19,0.08); box-shadow:0 10px 30px -18px rgba(43,32,19,0.25); }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.nav-logo{ display:flex; align-items:center; gap:12px; }
+.nav-logo img{ width:46px; height:46px; transition:width .5s var(--ease-out), height .5s var(--ease-out); }
+.navbar.scrolled .nav-logo img{ width:38px; height:38px; }
+.nav-logo-text{ display:flex; flex-direction:column; line-height:1.1; }
+.nav-logo-text span:first-child{ font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--ink-900); letter-spacing:.02em; }
+.nav-logo-text span:last-child{ font-size:9px; letter-spacing:.24em; color:var(--leaf-700); text-transform:uppercase; font-weight:700; }
+
+.nav-links{ display:none; align-items:center; gap:38px; }
+.nav-links a{ position:relative; font-size:13.5px; font-weight:600; letter-spacing:.02em; color:var(--ink-700); padding:6px 0; }
+.nav-links a::after{ content:''; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--leaf-600); border-radius:2px;
+  transform:scaleX(0); transform-origin:right; transition:transform .45s var(--ease-out); }
+.nav-links a:hover::after,.nav-links a:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+.nav-links a:hover{ color:var(--leaf-700); }
+.nav-cta{ display:none; }
+
+.hamburger{ display:flex; flex-direction:column; justify-content:center; gap:6px; width:44px; height:44px; align-items:center;
+  background:rgba(43,32,19,0.05); border:1px solid rgba(43,32,19,0.15); border-radius:50%; }
+.hamburger span{ width:16px; height:2px; border-radius:2px; background:var(--ink-900); transition:transform .4s var(--ease-out), opacity .3s ease; }
+.hamburger.open span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
+@media(min-width:1024px){ .nav-links{ display:flex; } .nav-cta{ display:inline-flex; } .hamburger{ display:none; } }
+
+.mobile-nav{ position:fixed; inset:0; z-index:890; background:linear-gradient(165deg, var(--cream-100), var(--leaf-200));
+  display:flex; flex-direction:column; justify-content:center; padding:32px; clip-path:circle(2% at 92% 6%);
+  transition:clip-path .8s var(--ease-in-out); pointer-events:none; }
+.mobile-nav.open{ clip-path:circle(150% at 92% 6%); pointer-events:auto; }
+.mobile-nav a{ display:block; font-family:var(--font-display); font-size:14vw; line-height:1.15; color:var(--ink-900); font-weight:500; padding:6px 0;
+  opacity:0; transform:translateY(30px); transition:opacity .6s var(--ease-out), transform .6s var(--ease-out), color .3s ease; }
+.mobile-nav.open a{ opacity:1; transform:translateY(0); }
+.mobile-nav a:hover{ color:var(--leaf-700); }
+.mobile-nav .mn-cta{ margin-top:20px; font-size:16px; font-family:var(--font-body); font-weight:700; color:var(--leaf-700); }
+@media(min-width:520px){ .mobile-nav a{ font-size:52px; } }
+
+/* =============== HERO =============== */
+.hero{
+  position:relative; min-height:100svh; display:flex; align-items:center;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 8%, rgba(242,169,59,0.28), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 8% 95%, rgba(69,168,91,0.24), transparent 60%),
+    linear-gradient(155deg, var(--cream-50) 0%, var(--cream-100) 45%, var(--leaf-200) 100%);
+  overflow:hidden; padding-top:120px; padding-bottom:70px;
+}
+/* ambient leaf field — interactive, sways from cursor */
+.leaf-field{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+.leaf-item{ position:absolute; opacity:.5; transform-origin:50% 90%; transition:transform .5s var(--ease-out); will-change:transform; }
+.leaf-item svg{ display:block; filter:drop-shadow(0 6px 10px rgba(31,98,52,0.12)); }
+.leaf-item.idle{ animation:leafSway 6s ease-in-out infinite; }
+@keyframes leafSway{ 0%,100%{ transform:rotate(-6deg);} 50%{ transform:rotate(6deg);} }
+
+.hero-grid{ position:relative; z-index:3; display:grid; grid-template-columns:1fr; gap:56px; align-items:center; }
+@media(min-width:1024px){ .hero-grid{ grid-template-columns:1.05fr 0.95fr; gap:20px; } }
+.hero-copy{ max-width:560px; }
+.hero-eyebrow{ margin-bottom:22px; opacity:0; animation:fadeUp .8s var(--ease-out) .35s forwards; }
+.hero-title{ font-size:clamp(38px, 6.2vw, 72px); line-height:1.03; font-weight:600; letter-spacing:-0.01em; color:var(--ink-900); margin-bottom:24px; }
+.hero-title .line{ overflow:hidden; display:block; }
+.hero-title .line span{ display:block; transform:translateY(110%); opacity:0; animation:lineUp .9s var(--ease-out) forwards; }
+.hero-title .line:nth-child(1) span{ animation-delay:.5s; }
+.hero-title .line:nth-child(2) span{ animation-delay:.65s; }
+.hero-title .line:nth-child(3) span{ animation-delay:.8s; color:var(--leaf-700); font-style:italic; font-weight:500; }
+@keyframes lineUp{ to{ transform:translateY(0); opacity:1; } }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+
+.hero-desc{ font-size:16.5px; line-height:1.65; color:var(--ink-700); max-width:420px; margin-bottom:34px;
+  opacity:0; animation:fadeUp .8s var(--ease-out) 1.0s forwards; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:16px; opacity:0; animation:fadeUp .8s var(--ease-out) 1.2s forwards; }
+
+/* ---- hero cinematic stage: kettle -> pour (3.6s) -> cup fills -> steam/roti -> product ---- */
+.hero-visual{ position:relative; display:flex; align-items:center; justify-content:center; min-height:460px; z-index:2; }
+.hero-stage-glow{ position:absolute; width:min(520px,92vw); aspect-ratio:1/1; border-radius:50%;
+  background:radial-gradient(circle, rgba(242,169,59,0.35), rgba(111,193,119,0.12) 55%, transparent 72%);
+  filter:blur(6px); opacity:0; animation:fadeUp 1.2s var(--ease-out) .2s forwards; }
+
+/* timeline (from page load):
+   0.0–1.2s  scene glow fades in
+   0.5–1.3s  cup + plate quietly become visible
+   0.9–1.9s  kettle settles into pouring position
+   1.9–5.5s  tea pours (3.6s, real pour speed) + cup fills in sync
+   3.0s→∞    steam rises, loops gently forever
+   5.2–5.6s  ripple + stream fades out (pour finished, does not repeat)
+   5.5s→∞    faint liquid-surface shimmer loops forever (very subtle)
+   5.3–6.1s  roti gets a soft one-time emphasis (light/shadow, no bounce)
+   6.0–7.2s  product becomes the hero, kettle/cup/roti settle into the background
+*/
+.hero-scene{ position:absolute; left:6%; bottom:8%; width:220px; height:220px; z-index:2;
+  animation: sceneDim 9s ease 0s both; }
+@keyframes sceneDim{ 0%,66%{ opacity:1; transform:scale(1) translateX(0);} 100%{ opacity:.55; transform:scale(.86) translateX(-8%);} }
+.hero-scene svg{ overflow:visible; }
+
+.cup-group{ opacity:0; animation: fadeUp .9s var(--ease-out) .5s forwards; }
+.plate-roti{ opacity:0; animation: fadeUp .9s var(--ease-out) .7s forwards; }
+
+.kettle{ animation: kettleIn 1s var(--ease-out) .9s both; transform-origin:75% 30%; }
+@keyframes kettleIn{ from{ opacity:0; transform:translateY(-16px) rotate(-26deg);} to{ opacity:1; transform:translateY(0) rotate(-14deg);} }
+
+.tea-stream{ stroke-dasharray:70; stroke-dashoffset:70; opacity:1;
+  animation: streamGrow 3.6s cubic-bezier(.35,.1,.4,1) 1.9s both, streamFade .5s ease 5.35s forwards; }
+@keyframes streamGrow{ to{ stroke-dashoffset:0; } }
+@keyframes streamFade{ to{ opacity:0; } }
+.tea-stream-flow{ stroke-dasharray:5 9; opacity:0;
+  animation: flowMove .7s linear 2.1s infinite, flowFade .3s ease 2.1s forwards, streamFade .5s ease 5.35s forwards; }
+@keyframes flowMove{ to{ stroke-dashoffset:-14; } }
+@keyframes flowFade{ to{ opacity:1; } }
+
+.cup-liquid{ transform-origin:bottom; transform:scaleY(0);
+  animation: liquidFill 3.1s cubic-bezier(.3,.05,.35,1) 2.3s forwards; }
+@keyframes liquidFill{ to{ transform:scaleY(1); } }
+.cup-ripple{ opacity:0; transform-box:fill-box; transform-origin:center; animation: rippleOnce 1s ease-out 5.2s 1; }
+@keyframes rippleOnce{ 0%{ transform:scale(.4); opacity:0;} 35%{ opacity:.55;} 100%{ transform:scale(2); opacity:0;} }
+.liquid-shimmer{ opacity:0; transform-box:fill-box; transform-origin:center;
+  animation: shimmerIn .6s ease 5.5s forwards, shimmerLoop 4.5s ease-in-out 6.1s infinite; }
+@keyframes shimmerIn{ to{ opacity:.4; } }
+@keyframes shimmerLoop{ 0%,100%{ transform:scaleX(1) translateY(0); opacity:.28;} 50%{ transform:scaleX(1.05) translateY(-0.6px); opacity:.42;} }
+
+.steam-wisp{ opacity:0; transform-box:fill-box; transform-origin:bottom; animation: steamRise 3.2s ease-in-out infinite; }
+.steam-wisp.s1{ animation-delay:3.0s; }
+.steam-wisp.s2{ animation-delay:3.5s; }
+.steam-wisp.s3{ animation-delay:4.0s; }
+@keyframes steamRise{ 0%{ transform:translateY(0) scaleX(1); opacity:0;} 22%{ opacity:.6;} 100%{ transform:translateY(-26px) scaleX(1.4); opacity:0;} }
+
+.roti-emphasis{ transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 0 rgba(227,138,30,0));
+  animation: rotiEmphasis 1.1s var(--ease-out) 5.3s both; }
+@keyframes rotiEmphasis{
+  0%{ transform:scale(1); filter:drop-shadow(0 2px 4px rgba(227,138,30,0)); }
+  55%{ transform:scale(1.045); filter:drop-shadow(0 10px 16px rgba(227,138,30,0.35)); }
+  100%{ transform:scale(1.015); filter:drop-shadow(0 8px 14px rgba(227,138,30,0.22)); }
+}
+
+.hero-product{ position:relative; z-index:3; width:min(320px, 60vw); }
+.hero-product-inner{ opacity:0; transform-origin:center bottom;
+  animation: productHeroIn 1.2s var(--ease-out) 6.0s forwards, floatY 5.5s ease-in-out 7.3s infinite; }
+@keyframes productHeroIn{ from{ opacity:0; transform:translateY(46px) scale(.8) rotate(-3deg);} to{ opacity:1; transform:translateY(0) scale(1) rotate(0deg);} }
+@keyframes floatY{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+.hero-product-inner img{ width:100%; border-radius:22px; filter:drop-shadow(0 34px 46px rgba(43,32,19,0.28)); }
+.hero-product-badge{ position:absolute; top:-14px; right:-14px; width:56px; height:56px; border-radius:50%; background:var(--cream-50);
+  box-shadow:0 12px 24px -8px rgba(43,32,19,0.3); display:flex; align-items:center; justify-content:center; padding:8px;
+  opacity:0; animation: fadeUp .7s var(--ease-out) 6.9s forwards; }
+.hero-product-badge img{ width:100%; border-radius:50%; }
+
+.hero-scroll-cue{ position:absolute; bottom:26px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px;
+  opacity:0; animation:fadeUp .8s ease 1.6s forwards; z-index:3; }
+.hero-scroll-cue span{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-500); }
+.scroll-line{ width:1px; height:32px; background:linear-gradient(var(--leaf-600), transparent); overflow:hidden; position:relative; }
+.scroll-line::after{ content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--gold-500); animation:scrollDrip 2.2s ease-in-out infinite; }
+@keyframes scrollDrip{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+
+/* =============== TEA ESTATE BACKGROUND SYSTEM (mid-page sections) =============== */
+/* layered leaves: background/mid/foreground move at different speeds on mouse + scroll,
+   and gently sway on their own — each leaf has its own timing so nothing moves in unison */
+.estate-field{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+.estate-layer{ position:absolute; inset:0; will-change:transform; }
+.estate-layer.bg{ opacity:.22; }
+.estate-layer.mid{ opacity:.32; }
+.estate-layer.fg{ opacity:.5; }
+.eleaf{ position:absolute; will-change:transform; transition:transform .5s var(--ease-out); }
+.eleaf-inner{ animation:leafSway 6s ease-in-out infinite; transform-origin:50% 85%; }
+.eleaf-inner svg{ display:block; filter:drop-shadow(0 5px 8px rgba(31,98,52,0.1)); }
+
+/* =============== SECTION: TEA ESTATE HARVEST (illustrated picking scene) =============== */
+.harvest{ background:linear-gradient(180deg, var(--cream-50), var(--leaf-200)); padding:100px 0 90px; overflow:hidden; }
+.harvest-head{ position:relative; z-index:2; max-width:560px; margin-bottom:40px; }
+.harvest-head h2{ font-size:clamp(26px,3.8vw,42px); line-height:1.15; margin-top:14px; color:var(--ink-900); }
+.harvest-scene{ position:relative; z-index:2; width:100%; aspect-ratio:1200/260; border-radius:var(--radius-lg); overflow:hidden; background:linear-gradient(180deg, rgba(217,239,203,0.4), rgba(169,221,161,0.3)); }
+.harvest-note{ position:relative; z-index:2; margin-top:16px; font-size:12px; color:var(--ink-500); font-style:italic; }
+
+.bush{ animation: bushSway 5s ease-in-out infinite; transform-origin:50% 100%; transform-box:fill-box; }
+@keyframes bushSway{ 0%,100%{ transform:rotate(-1.2deg) scaleX(1);} 50%{ transform:rotate(1.2deg) scaleX(1.015);} }
+
+.picker{ transform-box:fill-box; transform-origin:50% 100%; animation: pickerBodySway 4.5s ease-in-out infinite; }
+.picker-2{ animation-duration:5.1s; animation-delay:-1.4s; }
+@keyframes pickerBodySway{ 0%,100%{ transform:rotate(-.6deg);} 50%{ transform:rotate(.6deg);} }
+
+.arm{ transform-box:fill-box; transform-origin:20% 15%; animation: pickCycle 6s ease-in-out infinite; }
+.arm-2{ animation-duration:6.6s; animation-delay:-2.6s; }
+@keyframes pickCycle{
+  0%{   transform:rotate(-32deg); }
+  22%{  transform:rotate(-40deg); }
+  48%{  transform:rotate(18deg); }
+  64%{  transform:rotate(34deg); }
+  80%{  transform:rotate(10deg); }
+  100%{ transform:rotate(-32deg); }
+}
+
+/* =============== SECTION: BRAND INTRO =============== */
+.intro{ background:linear-gradient(180deg, var(--leaf-200), var(--cream-100)); padding:110px 0 100px; overflow:hidden; }
+.intro-decor{ position:absolute; inset:0; pointer-events:none; opacity:.5; }
+.intro-inner{ position:relative; z-index:2; display:flex; flex-direction:column; gap:44px; }
+.intro-statement{ font-size:clamp(28px, 5.2vw, 56px); line-height:1.16; font-weight:500; letter-spacing:-0.01em; max-width:880px; }
+.intro-statement em{ font-style:italic; color:var(--leaf-700); font-weight:500; }
+.intro-bottom{ display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; justify-content:space-between; }
+.intro-note{ max-width:320px; font-size:14px; line-height:1.65; color:var(--ink-500); }
+
+/* =============== SECTION: STORY =============== */
+.story{ background:linear-gradient(160deg, var(--cream-100), var(--cream-50)); padding:110px 0; overflow:hidden; }
+.story-decor-leaf{ position:absolute; opacity:.35; }
+.story-grid{ position:relative; z-index:2; display:grid; grid-template-columns:1fr; gap:48px; align-items:center; }
+@media(min-width:1024px){ .story-grid{ grid-template-columns:0.9fr 1fr; gap:72px; } }
+.story-media{ position:relative; }
+.story-media-frame{ border-radius:var(--radius-lg); overflow:hidden; box-shadow:0 40px 70px -30px rgba(43,32,19,0.32); }
+.story-media-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.story-media-ring{ position:absolute; top:-26px; right:-26px; width:100px; height:100px; border:1px solid var(--gold-500); border-radius:50%; opacity:.5; display:none; }
+@media(min-width:768px){ .story-media-ring{ display:block; } }
+
+.story-copy{ max-width:520px; }
+.story-title{ font-size:clamp(26px,3.6vw,42px); line-height:1.15; margin:16px 0 18px; color:var(--ink-900); }
+.story-copy p{ font-size:15px; line-height:1.7; color:var(--ink-700); margin-bottom:14px; }
+.story-placeholder{ margin-top:18px; padding:14px 16px; border-radius:var(--radius-md); border:1px dashed var(--gold-500); font-size:12px; line-height:1.55; color:var(--gold-600); background:rgba(227,185,79,0.1); }
+.story-facts{ display:flex; gap:32px; margin-top:28px; flex-wrap:wrap; }
+.story-fact b{ display:block; font-family:var(--font-display); font-size:24px; color:var(--leaf-700); font-weight:600; }
+.story-fact span{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-500); }
+
+/* =============== SECTION: PRODUCT SHOWCASE =============== */
+.product{ background:var(--cream-50); padding:110px 0; position:relative; overflow:hidden; }
+.product-crumbs{ position:absolute; inset:0; pointer-events:none; }
+.crumb{ position:absolute; border-radius:50%; background:var(--gold-400); opacity:.35; animation:crumbFloat linear infinite; }
+@keyframes crumbFloat{ from{ transform:translateY(0) rotate(0);} to{ transform:translateY(-140px) rotate(120deg);} }
+.product-head{ position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:54px; }
+.product-head h2{ font-size:clamp(28px,4.2vw,48px); line-height:1.1; max-width:560px; }
+.product-head p{ max-width:300px; font-size:14px; line-height:1.6; color:var(--ink-500); }
+
+.product-grid{ position:relative; z-index:2; display:grid; grid-template-columns:1fr; gap:32px; }
+@media(min-width:900px){ .product-grid{ grid-template-columns:1.15fr 0.85fr; } }
+.product-feature{ position:relative; background:linear-gradient(155deg, var(--leaf-500), var(--leaf-700) 65%); border-radius:var(--radius-lg); padding:44px 36px; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-end; min-height:520px; color:var(--cream-50); }
+.product-feature-tag{ align-self:flex-start; font-size:11px; letter-spacing:.16em; text-transform:uppercase; padding:8px 16px; border-radius:var(--radius-pill);
+  background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.28); margin-bottom:auto; }
+.product-feature-img{ position:absolute; right:-6px; bottom:-6px; width:56%; max-width:300px; filter:drop-shadow(0 22px 36px rgba(0,0,0,0.28)); transition:transform .6s var(--ease-out); }
+.product-feature:hover .product-feature-img{ transform:translateY(-12px) rotate(-2deg) scale(1.03); }
+.product-feature-copy{ position:relative; z-index:2; max-width:270px; }
+.product-feature-copy h3{ font-size:28px; margin-bottom:10px; }
+.product-feature-copy p{ font-size:14px; line-height:1.6; color:rgba(255,255,255,0.88); margin-bottom:16px; }
+.product-feature-meta{ display:flex; gap:16px; font-size:12px; letter-spacing:.05em; color:rgba(255,255,255,0.8); }
+
+.product-side{ display:flex; flex-direction:column; gap:24px; }
+.product-side-card{ position:relative; border-radius:var(--radius-lg); overflow:hidden; flex:1; min-height:240px; background:var(--ink-900); }
+.product-side-card img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; filter:brightness(0.85) saturate(1.08); transition:transform .8s var(--ease-out); }
+.product-side-card:hover img{ transform:scale(1.06); }
+.product-side-copy{ position:relative; z-index:2; padding:24px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; color:var(--cream-50);
+  background:linear-gradient(0deg, rgba(31,98,52,0.55), transparent 60%); }
+.product-side-copy .tagline-sinhala{ font-family:var(--font-display); font-size:18px; font-style:italic; color:var(--gold-300); margin-bottom:6px; }
+.product-side-copy p{ font-size:12.5px; color:rgba(255,255,255,0.88); }
+
+/* =============== SECTION: WHY US =============== */
+.why{ background:linear-gradient(170deg, var(--cream-100), var(--leaf-200)); padding:110px 0; overflow:hidden; }
+.why-blob{ position:absolute; border-radius:50%; filter:blur(2px); opacity:.5; animation:blobMove 12s ease-in-out infinite; }
+@keyframes blobMove{ 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(16px,-14px) scale(1.06);} }
+.why-head{ position:relative; z-index:2; max-width:620px; margin-bottom:56px; }
+.why-head h2{ font-size:clamp(28px,4.2vw,46px); line-height:1.12; margin-top:16px; color:var(--ink-900); }
+.why-mosaic{ position:relative; z-index:2; display:grid; grid-template-columns:1fr; gap:18px; }
+@media(min-width:800px){ .why-mosaic{ grid-template-columns:repeat(2,1fr); } }
+.why-item{ background:rgba(255,253,248,0.75); backdrop-filter:blur(6px); border:1px solid rgba(43,32,19,0.08); border-radius:var(--radius-lg); padding:36px 32px; position:relative; overflow:hidden;
+  transition:transform .5s var(--ease-out), box-shadow .5s ease, background .4s ease; }
+.why-item:hover{ transform:translateY(-6px); box-shadow:0 24px 40px -20px rgba(43,32,19,0.25); background:rgba(255,253,248,0.95); }
+.why-item .tag{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-600); margin-bottom:16px; display:block; font-weight:700; }
+.why-item h3{ font-size:clamp(22px,2.6vw,28px); color:var(--ink-900); margin-bottom:10px; font-weight:600; }
+.why-item p{ font-size:13.5px; line-height:1.6; color:var(--ink-700); max-width:320px; }
+.why-item .leaf-icon{ position:absolute; top:30px; right:30px; width:30px; height:30px; opacity:.55; color:var(--leaf-600); transition:transform .5s var(--ease-out), opacity .5s ease; }
+.why-item:hover .leaf-icon{ transform:rotate(18deg) scale(1.15); opacity:.9; }
+
+/* =============== SECTION: CINEMATIC BREAK =============== */
+.cinema{ position:relative; height:92vh; min-height:520px; overflow:hidden; }
+.cinema-img-wrap{ position:absolute; inset:0; overflow:hidden; }
+.cinema-img-wrap img{ width:100%; height:100%; object-fit:cover; transform:scale(1.25); will-change:transform; }
+.cinema-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(43,32,19,0.35), rgba(31,98,52,0.18) 40%, rgba(43,32,19,0.55)); }
+.cinema-content{ position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--cream-50); padding:0 24px; }
+.cinema-content .eyebrow{ margin-bottom:22px; justify-content:center; }
+.cinema-content h2{ font-size:clamp(30px,5.6vw,74px); line-height:1.06; max-width:880px; font-weight:500; color:var(--cream-50); }
+.cinema-content h2 em{ color:var(--gold-300); font-style:italic; }
+
+/* =============== SECTION: BRAND EXPERIENCE =============== */
+.experience{ background:var(--cream-50); padding:140px 0; position:relative; overflow:hidden; }
+.experience-stage{ position:relative; min-height:600px; display:flex; align-items:center; justify-content:center; }
+.exp-bigword{ position:absolute; font-family:var(--font-display); font-weight:700; color:transparent; -webkit-text-stroke:1.4px rgba(31,98,52,0.16);
+  letter-spacing:-0.02em; z-index:1; font-size:clamp(64px,13vw,200px); line-height:1; white-space:nowrap; user-select:none; }
+.exp-bigword.top{ top:-4%; left:50%; transform:translateX(-58%); }
+.exp-bigword.bottom{ bottom:-6%; left:50%; transform:translateX(-42%); -webkit-text-stroke:1.4px rgba(201,151,43,0.22); }
+.exp-img{ position:relative; z-index:2; width:min(400px, 76vw); border-radius:var(--radius-lg); overflow:hidden; box-shadow:0 46px 80px -28px rgba(43,32,19,0.35); transform:rotate(-3deg); }
+.exp-img img{ width:100%; display:block; }
+.exp-note{ position:absolute; z-index:3; right:6%; bottom:8%; max-width:220px; background:var(--leaf-700); color:var(--cream-50); padding:20px 22px; border-radius:var(--radius-md);
+  font-size:13px; line-height:1.6; box-shadow:0 28px 46px -20px rgba(31,98,52,0.4); transform:rotate(3deg); }
+.exp-note .tagline-sinhala{ font-family:var(--font-display); font-style:italic; color:var(--gold-300); font-size:16px; display:block; margin-bottom:6px; }
+@media(max-width:700px){ .exp-note{ position:static; margin:24px auto 0; transform:none; max-width:320px; } .experience-stage{ flex-direction:column; padding-bottom:16px; } }
+
+/* =============== SECTION: BRAND PROMISE =============== */
+.promise{ position:relative; background:linear-gradient(155deg, var(--leaf-600), var(--leaf-800)); padding:150px 0; overflow:hidden; text-align:center; color:var(--cream-50); }
+.promise-particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.promise-particles span{ position:absolute; opacity:.5; animation:drift linear infinite; }
+@keyframes drift{ from{ transform:translateY(0) translateX(0) rotate(0); opacity:0;} 10%{opacity:.7;} 90%{opacity:.4;} to{ transform:translateY(-560px) translateX(36px) rotate(80deg); opacity:0; } }
+.promise-inner{ position:relative; z-index:2; max-width:800px; margin:0 auto; }
+.promise h2{ font-size:clamp(30px,5.4vw,60px); line-height:1.14; color:var(--cream-50); font-weight:500; }
+.promise h2 em{ font-style:italic; color:var(--gold-300); }
+
+/* =============== SECTION: FINAL CTA =============== */
+.final-cta{ position:relative; padding:130px 0 110px; text-align:center; overflow:hidden;
+  background:radial-gradient(ellipse 80% 70% at 50% 0%, var(--leaf-300), var(--cream-100) 70%); }
+.final-cta .fc-logo{ width:62px; height:62px; margin:0 auto 26px; }
+.final-cta h2{ font-size:clamp(30px,5.4vw,58px); color:var(--ink-900); font-weight:500; margin-bottom:18px; }
+.final-cta p{ font-size:15px; color:var(--ink-700); max-width:400px; margin:0 auto 34px; line-height:1.6; }
+.final-cta .fc-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* =============== FOOTER =============== */
+footer{ background:var(--ink-900); color:rgba(255,248,234,0.8); padding:64px 0 28px; }
+.footer-top{ display:flex; flex-wrap:wrap; gap:44px; justify-content:space-between; padding-bottom:44px; border-bottom:1px solid rgba(255,248,234,0.12); }
+.footer-brand{ max-width:270px; }
+.footer-brand-row{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.footer-brand-row img{ width:36px; height:36px; }
+.footer-brand-row span{ font-family:var(--font-display); font-size:16px; color:var(--cream-100); }
+.footer-brand p{ font-size:13px; line-height:1.65; }
+.footer-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.footer-col h4{ font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-400); margin-bottom:16px; font-family:var(--font-body); font-weight:700; }
+.footer-col a, .footer-col span.placeholder{ display:block; font-size:13px; margin-bottom:10px; color:rgba(255,248,234,0.75); transition:color .3s ease; }
+.footer-col a:hover{ color:var(--gold-300); }
+.footer-social{ display:flex; gap:12px; margin-top:4px; }
+.footer-social a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,248,234,0.22); display:flex; align-items:center; justify-content:center;
+  transition:border-color .3s ease, transform .35s var(--ease-out), background .3s ease; }
+.footer-social a:hover{ border-color:var(--gold-400); background:rgba(227,185,79,0.1); transform:translateY(-3px); }
+.footer-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:24px; font-size:11.5px; color:rgba(255,248,234,0.4); }
+
+::selection{ background:var(--gold-400); color:var(--ink-900); }
+.skip-link{ position:absolute; left:-999px; top:auto; background:var(--gold-400); color:var(--ink-900); padding:12px 18px; border-radius:8px; z-index:10001; font-size:13px; font-weight:700; }
+.skip-link:focus{ left:16px; top:16px; }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--gold-600); outline-offset:3px; }
+
+/* =============== SITE-WIDE VIDEO BACKGROUND =============== */
+.bg-video-layer{ position:fixed; inset:0; z-index:0; overflow:hidden; background:var(--cream-50); }
+.bg-video-layer video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity 1.1s var(--ease-in-out);
+  will-change:opacity;
+}
+.bg-video-layer video.is-active{ opacity:1; }
+.bg-video-layer .bg-overlay{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(255,253,248,0.55) 0%, rgba(255,248,234,0.38) 18%, rgba(255,248,234,0.38) 82%, rgba(255,253,248,0.55) 100%),
+    linear-gradient(180deg, rgba(31,98,52,0.08), rgba(31,98,52,0.08));
+}
+/* everything else must sit above the fixed video */
+.navbar, .mobile-nav, #loader, .cursor-dot, .cursor-ring, .cursor-label{ position:fixed; }
+main, footer{ position:relative; z-index:1; }
+/* let the video breathe through: section backgrounds become translucent washes instead of solid fills */
+.hero{ background:
+    radial-gradient(ellipse 60% 50% at 85% 8%, rgba(242,169,59,0.24), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 8% 95%, rgba(69,168,91,0.2), transparent 60%),
+    linear-gradient(155deg, rgba(255,253,248,0.82) 0%, rgba(255,248,234,0.76) 45%, rgba(217,239,203,0.72) 100%);
+}
+.intro{ background:linear-gradient(180deg, rgba(217,239,203,0.48), rgba(255,248,234,0.48)); }
+.story{ background:linear-gradient(160deg, rgba(255,248,234,0.5), rgba(255,253,248,0.5)); }
+.product{ background:rgba(255,253,248,0.5); }
+.why{ background:linear-gradient(170deg, rgba(255,248,234,0.5), rgba(217,239,203,0.5)); }
+.experience{ background:rgba(255,253,248,0.52); }
+.harvest{ background:linear-gradient(180deg, rgba(255,253,248,0.4), rgba(217,239,203,0.35)); }
+.final-cta{ background:radial-gradient(ellipse 80% 70% at 50% 0%, rgba(169,221,161,0.4), rgba(255,248,234,0.4) 70%); }
+footer{ background:rgba(43,32,19,0.92); }
+/* frosted glass treatment for content that sits directly over the video so text stays crisp */
+.why-item{ background:rgba(255,253,248,0.86); }
+.story-placeholder{ background:rgba(240,215,138,0.22); }
+
+</style>
+</head>
+<body>
+
+<div class="bg-video-layer" id="bgVideoLayer" aria-hidden="true">
+  <video id="bgVideoPromo" class="is-active" autoplay muted loop playsinline preload="auto">
+    <source src="assets/promo-bg.webm" type="video/webm">
+    <source src="assets/promo-bg.mp4" type="video/mp4">
+  </video>
+  <video id="bgVideoTeapot" autoplay muted loop playsinline preload="auto">
+    <source src="assets/teapot-bg.webm" type="video/webm">
+    <source src="assets/teapot-bg.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+</div>
+
+<div id="loader" aria-hidden="true"><div class="ring"></div><img class="mark" src="assets/logo.png" alt="" /></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-label" id="cursorLabel"></div>
+
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-logo" aria-label="Senkadagala Ceylon Tea — home">
+      <img src="assets/logo.png" alt="Senkadagala Ceylon Tea logo" />
+      <span class="nav-logo-text"><span>Senkadagala</span><span>Ceylon Tea</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#top">Home</a><a href="#story">Our Story</a><a href="#product">Products</a><a href="#why-us">Why Us</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="#product" class="btn btn-primary nav-cta">Discover Our Tea
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <a href="#top">Home</a><a href="#story">Our Story</a><a href="#product">Products</a><a href="#why-us">Why Us</a><a href="#contact">Contact</a>
+  <a href="#product" class="mn-cta">Discover Our Tea →</a>
+</nav>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="leaf-field" id="leafField"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow eyebrow">Pure Ceylon &middot; From the Hills of Kandy</div>
+        <h1 class="hero-title">
+          <span class="line"><span>Our Land.</span></span>
+          <span class="line"><span>Our Leaf.</span></span>
+          <span class="line"><span>Our Own Tea.</span></span>
+        </h1>
+        <p class="hero-desc">Poured fresh, packed with care — the true taste of Ceylon in every cup.</p>
+        <div class="hero-ctas">
+          <a href="#product" class="btn btn-primary">Discover Our Tea
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#story" class="btn btn-ghost">Our Story</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="hero-stage-glow"></div>
+
+        <!-- cinematic scene: white kettle pours into white cup, roti on plate beside it -->
+        <div class="hero-scene" aria-hidden="true">
+          <svg viewBox="0 0 220 220" width="220" height="220">
+            <!-- kettle (white, gold rim) -->
+            <g class="kettle">
+              <path d="M120 30 Q150 28 158 46 Q162 56 150 60 L110 66 Q100 50 108 38 Q112 32 120 30Z" fill="var(--cream-50)" stroke="var(--gold-500)" stroke-width="1.6"/>
+              <ellipse cx="118" cy="34" rx="7" ry="5" fill="var(--gold-500)"/>
+              <path d="M150 44 Q168 46 170 40" stroke="var(--gold-500)" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- tea stream -->
+            <path class="tea-stream" d="M150 60 Q152 82 138 108" stroke="var(--gold-600)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path class="tea-stream-flow" d="M150 60 Q152 82 138 108" stroke="var(--cream-100)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- steam -->
+            <path class="steam-wisp s1" d="M118 96 Q112 88 118 80" stroke="var(--ink-500)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path class="steam-wisp s2" d="M128 94 Q122 86 128 78" stroke="var(--ink-500)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path class="steam-wisp s3" d="M138 92 Q132 84 138 76" stroke="var(--ink-500)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- cup (white, elegant gold rim) -->
+            <g class="cup-group">
+              <path d="M104 108 L146 108 L142 138 Q140 148 124 148 Q108 148 106 138 Z" fill="var(--cream-50)" stroke="var(--ink-700)" stroke-width="2.2"/>
+              <path d="M146 114 Q160 114 158 124 Q156 132 145 130" fill="none" stroke="var(--ink-700)" stroke-width="2.2"/>
+              <clipPath id="cupClip"><path d="M106 110 L144 110 L140.5 137 Q138.5 146 124 146 Q109.5 146 107.5 137 Z"/></clipPath>
+              <rect class="cup-liquid" x="106" y="110" width="38" height="36" fill="var(--gold-600)" clip-path="url(#cupClip)"/>
+              <ellipse class="liquid-shimmer" cx="124" cy="112" rx="17" ry="2.6" fill="var(--gold-400)" clip-path="url(#cupClip)"/>
+              <ellipse class="cup-ripple" cx="124" cy="112" rx="14" ry="4" fill="none" stroke="var(--cream-100)" stroke-width="1.4"/>
+              <path d="M104 108 Q124 112 146 108" fill="none" stroke="var(--gold-500)" stroke-width="1.6"/>
+            </g>
+            <!-- saucer -->
+            <ellipse cx="124" cy="150" rx="30" ry="5" fill="none" stroke="var(--ink-500)" stroke-width="2"/>
+            <!-- plate + roti, part of the initial scene -->
+            <g class="plate-roti">
+              <ellipse cx="70" cy="158" rx="32" ry="9" fill="var(--cream-100)" stroke="var(--ink-500)" stroke-width="1.6"/>
+              <g class="roti-emphasis">
+                <circle cx="70" cy="150" r="26" fill="var(--sun-400)"/>
+                <circle cx="70" cy="150" r="20" fill="none" stroke="var(--sun-500)" stroke-width="1.4" opacity=".6"/>
+                <circle cx="70" cy="150" r="13" fill="none" stroke="var(--sun-500)" stroke-width="1.2" opacity=".5"/>
+                <circle cx="60" cy="142" r="2.5" fill="var(--maroon-700)" opacity=".35"/>
+                <circle cx="80" cy="156" r="2" fill="var(--maroon-700)" opacity=".3"/>
+                <circle cx="74" cy="138" r="1.6" fill="var(--maroon-700)" opacity=".3"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- product: the real hero -->
+        <div class="hero-product" data-cursor-label="Explore">
+          <div class="hero-product-inner">
+            <img src="assets/product.jpg" alt="Senkadagala Ceylon Tea — 50g pack" />
+          </div>
+          <div class="hero-product-badge"><img src="assets/logo.png" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- SECTION 01 — BRAND INTRODUCTION -->
+  <section class="intro">
+    <div class="leaf-field intro-decor" id="leafFieldIntro"></div>
+    <div class="container intro-inner">
+      <p class="intro-statement reveal">More than a cup of tea.<br/><em>A little ritual</em> of home.</p>
+      <div class="intro-bottom">
+        <div class="eyebrow reveal">The Senkadagala Promise</div>
+        <p class="intro-note reveal">Named for the old Kandyan hills — packed to carry that highland character into every kettle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 — OUR STORY -->
+  <section class="story" id="story">
+    <div class="estate-field" id="estateStory"></div>
+    <div class="container story-grid">
+      <div class="story-media">
+        <div class="story-media-ring" aria-hidden="true"></div>
+        <div class="story-media-frame reveal-scale">
+          <img src="assets/shelf-scene.jpg" alt="Senkadagala Ceylon Tea packets displayed among traditional tea ware" loading="lazy" />
+        </div>
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow reveal">Our Story</div>
+        <h2 class="story-title reveal">From the misted hills to your cup</h2>
+        <p class="reveal">Rooted in Sri Lanka's tea tradition — full-leaf, packed close to home, so every cup carries true Ceylon character.</p>
+        <div class="story-placeholder reveal">Placeholder — swap in your real brand story here.</div>
+        <div class="story-facts">
+          <div class="story-fact reveal"><b>50g</b><span>Pack Size</span></div>
+          <div class="story-fact reveal"><b>100%</b><span>Ceylon Leaf</span></div>
+          <div class="story-fact reveal"><b>Sri Lanka</b><span>Grown &amp; Packed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — PRODUCT SHOWCASE -->
+  <section class="product" id="product">
+    <div class="estate-field" id="estateProduct"></div>
+    <div class="product-crumbs" id="productCrumbs"></div>
+    <div class="container">
+      <div class="product-head">
+        <h2 class="reveal">A single pack, done properly.</h2>
+        <p class="reveal">Our real, current product — the everyday 50g pack.</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-feature reveal-scale" data-cursor-label="Explore">
+          <span class="product-feature-tag">Black Tea &middot; 50g</span>
+          <div class="product-feature-copy">
+            <h3>Signature Ceylon Tea</h3>
+            <p>Rich and full-bodied — the everyday cup that tastes like home.</p>
+            <div class="product-feature-meta"><span>Tea / තේයිලේ</span><span>Net Wt. 50g</span></div>
+          </div>
+          <img class="product-feature-img" src="assets/product.jpg" alt="Senkadagala Ceylon Tea 50g pack" loading="lazy" />
+        </div>
+        <div class="product-side">
+          <div class="product-side-card reveal">
+            <img src="assets/packet-pile.jpg" alt="A pile of Senkadagala Ceylon Tea packets" loading="lazy" />
+            <div class="product-side-copy"><p>Freshly packed, ready for every home.</p></div>
+          </div>
+          <div class="product-side-card reveal">
+            <img src="assets/shelf-scene.jpg" alt="Senkadagala Ceylon Tea styled with traditional tea ware" loading="lazy" />
+            <div class="product-side-copy">
+              <span class="tagline-sinhala">අපේ රටේ... අපේම තේ</span>
+              <p>Our land's own tea.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — WHY OUR TEA -->
+  <section class="why" id="why-us">
+    <div class="estate-field" id="estateWhy"></div>
+    <div class="why-blob" style="width:260px;height:260px;top:-6%;right:-6%;background:radial-gradient(circle, var(--leaf-300), transparent 70%);"></div>
+    <div class="why-blob" style="width:200px;height:200px;bottom:0;left:-4%;background:radial-gradient(circle, var(--sun-300), transparent 70%); animation-delay:2s;"></div>
+    <div class="container">
+      <div class="why-head">
+        <div class="eyebrow reveal">Why Senkadagala</div>
+        <h2 class="reveal">What ends up in every pack.</h2>
+      </div>
+    </div>
+    <div class="container">
+      <div class="why-mosaic">
+        <div class="why-item reveal">
+          <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20 Q6 8 20 4 Q16 14 4 20Z"/></svg>
+          <span class="tag">Leaf</span><h3>Full-leaf quality</h3>
+          <p>Selected for character — every batch checked for true Ceylon colour and aroma.</p>
+        </div>
+        <div class="why-item reveal">
+          <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20 Q6 8 20 4 Q16 14 4 20Z"/></svg>
+          <span class="tag">Garden</span><h3>Packed close to harvest</h3>
+          <p>Packed near plucking time, so freshness carries through to your kettle.</p>
+        </div>
+        <div class="why-item reveal">
+          <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20 Q6 8 20 4 Q16 14 4 20Z"/></svg>
+          <span class="tag">Aroma</span><h3>Rich, full-bodied brew</h3>
+          <p>A warm, malty aroma and deep amber cup — the Ceylon profile people love.</p>
+        </div>
+        <div class="why-item reveal">
+          <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20 Q6 8 20 4 Q16 14 4 20Z"/></svg>
+          <span class="tag">Craft</span><h3>Made with care</h3>
+          <p>Small details done properly, from the leaf to the seal on every pack.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — CINEMATIC VISUAL BREAK -->
+  <section class="cinema" id="cinema">
+    <div class="cinema-img-wrap"><img id="cinemaImg" src="assets/shelf-scene.jpg" alt="Senkadagala Ceylon Tea, styled among traditional tea ware" loading="lazy" /></div>
+    <div class="cinema-overlay"></div>
+    <div class="cinema-content">
+      <div class="eyebrow on-dark reveal">The Senkadagala Moment</div>
+      <h2 class="reveal">Steeped in tradition.<br/><em>Poured with pride.</em></h2>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — BRAND EXPERIENCE -->
+  <section class="experience">
+    <div class="container">
+      <div class="experience-stage">
+        <span class="exp-bigword top reveal">TASTE</span>
+        <div class="exp-img reveal-scale"><img src="assets/packet-pile.jpg" alt="Senkadagala Ceylon Tea packets, close up" loading="lazy" /></div>
+        <div class="exp-note reveal"><span class="tagline-sinhala">අපේම තේ</span>Our own tea — for moments that feel a little softer.</div>
+        <span class="exp-bigword bottom reveal">HOME</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07 — BRAND PROMISE -->
+  <section class="promise">
+    <div class="promise-particles" id="promiseParticles"></div>
+    <div class="container promise-inner">
+      <div class="eyebrow on-dark reveal" style="justify-content:center;">Our Promise</div>
+      <h2 class="reveal" style="margin-top:20px;">Made to make <em>every cup</em><br/>feel like home.</h2>
+    </div>
+  </section>
+
+  <!-- SECTION 08 — FINAL CTA -->
+  <!-- SECTION — TEA ESTATE HARVEST (illustrated, near contact: real photos/video can replace this later) -->
+  <section class="harvest" id="harvest">
+    <div class="estate-field" id="estateHarvest"></div>
+    <div class="container">
+      <div class="harvest-head">
+        <div class="eyebrow reveal">From the Tea Estate</div>
+        <h2 class="reveal">Hand-picked, leaf by leaf.</h2>
+      </div>
+      <div class="harvest-scene reveal-scale" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+          <!-- ground -->
+          <rect x="0" y="220" width="1200" height="40" fill="var(--leaf-300)" opacity=".5"/>
+          <!-- tea bush row -->
+          <g fill="var(--leaf-500)" opacity=".9">
+            <g class="bush" style="animation-delay:.2s"><ellipse cx="90" cy="215" rx="70" ry="30"/></g>
+            <g class="bush" style="animation-delay:.9s"><ellipse cx="220" cy="222" rx="80" ry="32"/></g>
+            <g class="bush" style="animation-delay:0s"><ellipse cx="980" cy="218" rx="75" ry="30"/></g>
+            <g class="bush" style="animation-delay:1.4s"><ellipse cx="1120" cy="222" rx="85" ry="33"/></g>
+          </g>
+          <g fill="var(--leaf-600)" opacity=".85">
+            <g class="bush" style="animation-delay:.5s"><ellipse cx="150" cy="230" rx="60" ry="24"/></g>
+            <g class="bush" style="animation-delay:1.1s"><ellipse cx="1050" cy="230" rx="62" ry="24"/></g>
+            <g class="bush" style="animation-delay:.7s"><ellipse cx="430" cy="226" rx="55" ry="22"/></g>
+            <g class="bush" style="animation-delay:1.6s"><ellipse cx="940" cy="234" rx="58" ry="22"/></g>
+          </g>
+
+          <!-- picker 1 -->
+          <g class="picker picker-1">
+            <ellipse class="basket" cx="368" cy="224" rx="20" ry="12" fill="var(--gold-600)" stroke="var(--gold-500)" stroke-width="2"/>
+            <path class="body" d="M330 224 Q328 176 352 158 Q362 152 372 158 Q392 172 392 224Z" fill="var(--ink-700)"/>
+            <circle class="head" cx="360" cy="146" r="13" fill="var(--sun-400)"/>
+            <path d="M348 138 Q360 128 374 137 Q368 132 360 132 Q352 132 348 138Z" fill="var(--maroon-700)"/>
+            <g class="arm arm-1">
+              <path d="M366 170 Q392 162 406 140" stroke="var(--ink-700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle class="hand" cx="406" cy="140" r="5" fill="var(--sun-400)"/>
+            </g>
+          </g>
+
+          <!-- picker 2 (slightly further back, offset timing) -->
+          <g transform="translate(560,14) scale(.92)">
+            <g class="picker picker-2">
+              <ellipse class="basket" cx="368" cy="224" rx="20" ry="12" fill="var(--gold-600)" stroke="var(--gold-500)" stroke-width="2"/>
+              <path class="body" d="M330 224 Q328 176 352 158 Q362 152 372 158 Q392 172 392 224Z" fill="var(--leaf-700)"/>
+              <circle class="head" cx="360" cy="146" r="13" fill="var(--sun-300)"/>
+              <path d="M348 138 Q360 128 374 137 Q368 132 360 132 Q352 132 348 138Z" fill="var(--ink-700)"/>
+              <g class="arm arm-2">
+                <path d="M366 170 Q392 162 406 140" stroke="var(--leaf-700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <circle class="hand" cx="406" cy="140" r="5" fill="var(--sun-300)"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- foreground tea leaves -->
+          <g class="bush" style="animation-delay:.3s" fill="var(--leaf-400)" opacity=".9"><ellipse cx="640" cy="238" rx="90" ry="26"/></g>
+        </svg>
+      </div>
+      <p class="harvest-note reveal">Illustrated for now — real photos or video of your gardens and pickers can be dropped in here.</p>
+    </div>
+  </section>
+
+  <section class="final-cta" id="contact">
+    <div class="container">
+      <img class="fc-logo reveal-scale" src="assets/logo.png" alt="Senkadagala Ceylon Tea logo" loading="lazy" />
+      <h2 class="reveal">Ready for a better brew?</h2>
+      <p class="reveal">Bring Senkadagala Ceylon Tea into your kitchen, your shop, or your morning routine.</p>
+      <div class="fc-ctas reveal">
+        <a href="#product" class="btn btn-primary">Find Our Tea
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#footer-contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer-contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-row"><img src="assets/logo.png" alt="Senkadagala Ceylon Tea logo" /><span>Senkadagala<br/>Ceylon Tea</span></div>
+        <p>Our land's own tea — grown and packed in Sri Lanka, made for every kettle.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#top">Home</a><a href="#story">Our Story</a><a href="#product">Products</a><a href="#why-us">Why Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <span class="placeholder">[Placeholder phone number]</span>
+          <span class="placeholder">[Placeholder email]</span>
+          <span class="placeholder">[Placeholder address], Sri Lanka</span>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9h3V6h-3c-1.66 0-3 1.34-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.55.45-1 1-1z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-4.5-7.8L21 3l-1.2 4.5A9 9 0 0 1 21 12Z"/><path d="M8.5 9.5c0 3.5 2.5 6 6 6l1-2-2.5-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2.5Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Senkadagala Ceylon Tea. All rights reserved.</span>
+      <span>Design &amp; build: crafted with Claude</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- LOADER ---------- */
+  window.addEventListener('load', function(){
+    var loader = document.getElementById('loader');
+    setTimeout(function(){ loader.classList.add('hide'); }, reduceMotion ? 0 : 900);
+  });
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  var isFinePointer = window.matchMedia('(pointer:fine)').matches && window.innerWidth > 900;
+  if(isFinePointer){
+    var dot = document.getElementById('cursorDot');
+    var ring = document.getElementById('cursorRing');
+    var label = document.getElementById('cursorLabel');
+    var rx=0, ry=0, tx=0, ty=0;
+    window.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      dot.style.left = tx+'px'; dot.style.top = ty+'px';
+      label.style.left = tx+'px'; label.style.top = (ty-38)+'px';
+    });
+    (function loop(){
+      rx += (tx-rx)*0.18; ry += (ty-ry)*0.18;
+      ring.style.left = rx+'px'; ring.style.top = ry+'px';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a, button, .why-item, .product-feature').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        ring.classList.add('hover');
+        var lbl = el.getAttribute('data-cursor-label');
+        if(lbl){ label.textContent = lbl; label.classList.add('show'); }
+      });
+      el.addEventListener('mouseleave', function(){ ring.classList.remove('hover'); label.classList.remove('show'); });
+    });
+  }
+
+  /* ---------- NAVBAR SCROLL STATE ---------- */
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+  }, { passive:true });
+
+  /* ---------- MOBILE MENU ---------- */
+  var hamburger = document.getElementById('hamburgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true':'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileNav.classList.remove('open'); hamburger.classList.remove('open'); document.body.style.overflow = '';
+    });
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -6% 0px' });
+    revealEls.forEach(function(el, i){ el.style.setProperty('--i', i % 6); io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+  /* safety net: force-reveal anything still hidden after 4s (in case IO missed it) */
+  setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('is-visible'); }); }, 4000);
+
+  /* ---------- INTERACTIVE LEAF FIELDS (wind-from-cursor) ---------- */
+  function makeLeafField(container, count, idlePortion){
+    if(!container) return;
+    var leafPaths = [
+      'M2 22 Q4 8 22 2 Q18 14 2 22Z',
+      'M2 20 Q6 6 20 3 Q14 12 2 20Z'
+    ];
+    var colors = ['var(--leaf-500)','var(--leaf-600)','var(--gold-500)'];
+    var items = [];
+    for(var i=0;i<count;i++){
+      var el = document.createElement('div');
+      var isIdle = Math.random() < idlePortion;
+      el.className = 'leaf-item' + (isIdle ? ' idle' : '');
+      var size = 16 + Math.random()*22;
+      var left = Math.random()*100, top = 10 + Math.random()*80;
+      el.style.left = left+'%'; el.style.top = top+'%';
+      el.style.animationDelay = (Math.random()*4)+'s';
+      var color = colors[i % colors.length];
+      var pathD = leafPaths[i % leafPaths.length];
+      el.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.3"><path d="'+pathD+'"/></svg>';
+      container.appendChild(el);
+      items.push(el);
+    }
+    if(isFinePointer && !reduceMotion){
+      container.parentElement.addEventListener('mousemove', function(e){
+        var rect = container.getBoundingClientRect();
+        var mx = e.clientX, my = e.clientY;
+        items.forEach(function(el){
+          var r = el.getBoundingClientRect();
+          var cx = r.left + r.width/2, cy = r.top + r.height/2;
+          var dx = cx - mx, dy = cy - my;
+          var dist = Math.sqrt(dx*dx + dy*dy);
+          var radius = 140;
+          if(dist < radius){
+            var force = (1 - dist/radius);
+            var pushX = (dx/(dist||1)) * force * 22;
+            var pushY = (dy/(dist||1)) * force * 22;
+            el.style.transform = 'translate('+pushX+'px,'+pushY+'px) rotate('+(force*20)+'deg)';
+          } else {
+            el.style.transform = '';
+          }
+        });
+      });
+    }
+  }
+  makeLeafField(document.getElementById('leafField'), 9, 0.5);
+  makeLeafField(document.getElementById('leafFieldIntro'), 5, 1);
+
+  /* ---------- SITE-WIDE VIDEO BACKGROUND: crossfade to teapot video behind the contact section ---------- */
+  (function(){
+    var promoVid = document.getElementById('bgVideoPromo');
+    var teapotVid = document.getElementById('bgVideoTeapot');
+    var contactZone = document.getElementById('contact'); /* final-cta section */
+    var harvestZone = document.getElementById('harvest');
+    if(!promoVid || !teapotVid || !contactZone) return;
+
+    var contactIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          teapotVid.classList.add('is-active');
+          promoVid.classList.remove('is-active');
+          teapotVid.play && teapotVid.play().catch(function(){});
+        } else {
+          teapotVid.classList.remove('is-active');
+          promoVid.classList.add('is-active');
+        }
+      });
+    }, { threshold: 0.15 });
+    contactIO.observe(contactZone);
+    if(harvestZone) contactIO.observe(harvestZone);
+
+    /* autoplay can be blocked until first interaction on some mobile browsers */
+    var tryPlay = function(){
+      promoVid.play && promoVid.play().catch(function(){});
+      teapotVid.play && teapotVid.play().catch(function(){});
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('click', tryPlay);
+    };
+    window.addEventListener('touchstart', tryPlay, { once:true, passive:true });
+    window.addEventListener('click', tryPlay, { once:true });
+  })();
+
+  /* ---------- TEA ESTATE FIELDS (layered depth + wind + parallax) ---------- */
+  var estateFields = [];
+  function makeEstateField(container){
+    if(!container) return;
+    var leafPaths = ['M2 22 Q4 8 22 2 Q18 14 2 22Z','M2 20 Q6 6 20 3 Q14 12 2 20Z'];
+    var colors = ['var(--leaf-500)','var(--leaf-600)','var(--gold-500)'];
+    var layerDefs = [
+      { cls:'bg',  count:5, sizeMin:12, sizeMax:20, mouseFactor:3,  scrollFactor:0.02 },
+      { cls:'mid', count:5, sizeMin:18, sizeMax:28, mouseFactor:7,  scrollFactor:0.05 },
+      { cls:'fg',  count:4, sizeMin:24, sizeMax:38, mouseFactor:13, scrollFactor:0.09 }
+    ];
+    var layers = [];
+    layerDefs.forEach(function(def){
+      var layerEl = document.createElement('div');
+      layerEl.className = 'estate-layer ' + def.cls;
+      var leaves = [];
+      for(var i=0;i<def.count;i++){
+        var outer = document.createElement('div');
+        outer.className = 'eleaf';
+        var left = Math.random()*100, top = 8 + Math.random()*82;
+        outer.style.left = left+'%'; outer.style.top = top+'%';
+        var inner = document.createElement('div');
+        inner.className = 'eleaf-inner';
+        var dur = 4.5 + Math.random()*4.5;
+        inner.style.animationDuration = dur+'s';
+        inner.style.animationDelay = (Math.random()*4)+'s';
+        var size = def.sizeMin + Math.random()*(def.sizeMax-def.sizeMin);
+        var color = colors[i % colors.length];
+        var pathD = leafPaths[i % leafPaths.length];
+        inner.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.3"><path d="'+pathD+'"/></svg>';
+        outer.appendChild(inner);
+        layerEl.appendChild(outer);
+        leaves.push(outer);
+      }
+      container.appendChild(layerEl);
+      layers.push({ el:layerEl, leaves:leaves, mouseFactor:def.mouseFactor, scrollFactor:def.scrollFactor, scrollY:0, mouseX:0, mouseY:0 });
+    });
+    var field = { container:container, layers:layers };
+    estateFields.push(field);
+    return field;
+  }
+  function renderEstateLayer(layer){
+    layer.el.style.transform = 'translate(' + layer.mouseX + 'px,' + (layer.mouseY + layer.scrollY) + 'px)';
+  }
+  makeEstateField(document.getElementById('estateStory'));
+  makeEstateField(document.getElementById('estateProduct'));
+  makeEstateField(document.getElementById('estateWhy'));
+  makeEstateField(document.getElementById('estateHarvest'));
+
+  if(!reduceMotion){
+    if(isFinePointer){
+      window.addEventListener('mousemove', function(e){
+        estateFields.forEach(function(field){
+          var r = field.container.getBoundingClientRect();
+          if(r.bottom < -200 || r.top > window.innerHeight + 200) return; /* skip far-offscreen sections */
+          var mx = (e.clientX - r.left - r.width/2) / r.width;
+          var my = (e.clientY - r.top - r.height/2) / r.height;
+          field.layers.forEach(function(layer){
+            layer.mouseX = mx * layer.mouseFactor;
+            layer.mouseY = my * layer.mouseFactor * 0.6;
+            renderEstateLayer(layer);
+          });
+          /* wind push on individual leaves nearest the cursor */
+          field.layers.forEach(function(layer){
+            layer.leaves.forEach(function(leafEl){
+              var lr = leafEl.getBoundingClientRect();
+              var cx = lr.left + lr.width/2, cy = lr.top + lr.height/2;
+              var dx = cx - e.clientX, dy = cy - e.clientY;
+              var dist = Math.sqrt(dx*dx + dy*dy);
+              var radius = 110;
+              if(dist < radius){
+                var force = (1 - dist/radius);
+                var px = (dx/(dist||1)) * force * 16;
+                var py = (dy/(dist||1)) * force * 16;
+                leafEl.style.transform = 'translate('+px+'px,'+py+'px) rotate('+(force*14)+'deg)';
+              } else {
+                leafEl.style.transform = '';
+              }
+            });
+          });
+        });
+      }, { passive:true });
+    }
+  }
+
+  /* ---------- HERO SCENE MOUSE PARALLAX (desktop) ---------- */
+  var heroVisual = document.getElementById('heroVisual');
+  if(isFinePointer && !reduceMotion && heroVisual){
+    document.getElementById('hero').addEventListener('mousemove', function(e){
+      var r = heroVisual.getBoundingClientRect();
+      var mx = (e.clientX - r.left - r.width/2) / r.width;
+      var my = (e.clientY - r.top - r.height/2) / r.height;
+      heroVisual.style.transform = 'translate(' + (mx*10) + 'px,' + (my*8) + 'px)';
+    });
+  }
+
+  /* ---------- GSAP SCROLLTRIGGER: CINEMATIC ZOOM ---------- */
+  if(window.gsap && window.ScrollTrigger && !reduceMotion && window.innerWidth > 900){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('#cinemaImg', { scale:1.0, ease:'none', scrollTrigger:{ trigger:'#cinema', start:'top bottom', end:'bottom top', scrub:true } });
+    gsap.utils.toArray('.exp-bigword').forEach(function(el, i){
+      gsap.to(el, { y: i===0 ? -60 : 60, ease:'none', scrollTrigger:{ trigger:'.experience', start:'top bottom', end:'bottom top', scrub:true } });
+    });
+  }
+
+  /* ---------- PRODUCT CRUMBS (floating particles) ---------- */
+  var crumbWrap = document.getElementById('productCrumbs');
+  if(crumbWrap && !reduceMotion){
+    for(var c=0;c<14;c++){
+      var s = document.createElement('span');
+      s.className = 'crumb';
+      var size = 4 + Math.random()*6;
+      s.style.width = size+'px'; s.style.height = size+'px';
+      s.style.left = (Math.random()*100)+'%'; s.style.top = (Math.random()*100)+'%';
+      s.style.animationDuration = (6+Math.random()*6)+'s';
+      s.style.animationDelay = (Math.random()*6)+'s';
+      s.style.animationDirection = 'alternate';
+      crumbWrap.appendChild(s);
+    }
+  }
+
+  /* ---------- PROMISE PARTICLES (tea leaves drifting) ---------- */
+  var particleWrap = document.getElementById('promiseParticles');
+  if(particleWrap && !reduceMotion){
+    for(var i=0;i<14;i++){
+      var s2 = document.createElement('span');
+      s2.style.left = (Math.random()*100)+'%';
+      s2.style.bottom = (Math.random()*15)+'%';
+      s2.style.animationDuration = (8+Math.random()*8)+'s';
+      s2.style.animationDelay = (Math.random()*8)+'s';
+      s2.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-300)" stroke-width="1.3"><path d="M2 22 Q4 8 22 2 Q18 14 2 22Z"/></svg>';
+      particleWrap.appendChild(s2);
+    }
+  }
+
+  /* ---------- SMOOTH ANCHOR SCROLL OFFSET ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length>1){
+        var target = document.querySelector(id);
+        if(target){
+          e.preventDefault();
+          var y = target.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top:y, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
